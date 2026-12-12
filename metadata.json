@@ -1,0 +1,6 @@
+{
+  "name": "Bastion of Simurgh: Shahnameh Defense",
+  "description": "A Shahnameh-inspired Persian mythology 2D incremental auto-battler castle-defense game optimized for mobile and desktop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
