@@ -35,7 +35,7 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
           npm init -y
-          npm install --no-save @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
+          npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.farshadbht.simurgh",
