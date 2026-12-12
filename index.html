@@ -3359,12 +3359,13 @@
           c.save();
           c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-          // 1. Twilight Shahnameh Sky (Lapis Lazuli -> Amber Horizon)
+          // 1. Twilight Shahnameh Sky (Deep Lapis -> Indigo -> Warm Amber Horizon)
           const sky = c.createLinearGradient(0, 0, 0, gY);
-          sky.addColorStop(0, '#081226');
-          sky.addColorStop(0.52, '#13274B');
-          sky.addColorStop(0.84, '#293D5E');
-          sky.addColorStop(1, '#584438');
+          sky.addColorStop(0, '#060D1D');
+          sky.addColorStop(0.45, '#112447');
+          sky.addColorStop(0.78, '#283A5B');
+          sky.addColorStop(0.94, '#513D36');
+          sky.addColorStop(1, '#6E4F3A');
           c.fillStyle = sky;
           c.fillRect(0, 0, w, gY);
 
@@ -3377,64 +3378,90 @@
             c.fill();
           }
 
-          // Crescent Moon in upper right sky
-          const mx = w * 0.82;
-          const my = gY * 0.22;
+          // Crescent Moon + Soft Atmospheric Halo
+          const mx = w * 0.81;
+          const my = gY * 0.21;
           const mr = Math.max(12, Math.min(22, w * 0.025));
+          const moonHalo = c.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 3.8);
+          moonHalo.addColorStop(0, 'rgba(247, 223, 156, 0.22)');
+          moonHalo.addColorStop(0.55, 'rgba(247, 223, 156, 0.06)');
+          moonHalo.addColorStop(1, 'rgba(247, 223, 156, 0)');
+          c.fillStyle = moonHalo;
+          c.beginPath();
+          c.arc(mx, my, mr * 3.8, 0, Math.PI * 2);
+          c.fill();
+
           c.fillStyle = '#F7DF9C';
           c.beginPath();
           c.arc(mx, my, mr, 0, Math.PI * 2);
           c.fill();
-          c.fillStyle = '#0F1F3E';
+          c.fillStyle = '#0D1B37';
           c.beginPath();
           c.arc(mx + mr * 0.42, my - mr * 0.2, mr * 0.88, 0, Math.PI * 2);
           c.fill();
 
-          // 2. Distant Alborz Range & Mount Damavand Cone
-          c.fillStyle = '#182A49';
+          // 2. Distant Alborz Range & Mount Damavand with Facet Shading
+          c.fillStyle = '#162745';
           c.beginPath();
           c.moveTo(0, gY);
-          c.lineTo(w * 0.14, gY * 0.56);
-          c.lineTo(w * 0.29, gY * 0.68);
-          c.lineTo(w * 0.48, gY * 0.44);
-          c.lineTo(w * 0.61, gY * 0.28); // Damavand peak
-          c.lineTo(w * 0.74, gY * 0.50);
-          c.lineTo(w * 0.89, gY * 0.42);
-          c.lineTo(w, gY * 0.58);
+          c.lineTo(w * 0.14, gY * 0.55);
+          c.lineTo(w * 0.29, gY * 0.67);
+          c.lineTo(w * 0.48, gY * 0.43);
+          c.lineTo(w * 0.61, gY * 0.27); // Damavand peak
+          c.lineTo(w * 0.74, gY * 0.49);
+          c.lineTo(w * 0.89, gY * 0.41);
+          c.lineTo(w, gY * 0.56);
           c.lineTo(w, gY);
           c.closePath();
           c.fill();
 
-          // Snow cap on Damavand
-          c.fillStyle = 'rgba(235, 240, 250, 0.25)';
+          // Shadowed right slope facet on Damavand for 2.5D mountain volume
+          c.fillStyle = 'rgba(8, 16, 34, 0.34)';
           c.beginPath();
-          c.moveTo(w * 0.61, gY * 0.28);
-          c.lineTo(w * 0.568, gY * 0.355);
-          c.lineTo(w * 0.60, gY * 0.34);
-          c.lineTo(w * 0.625, gY * 0.36);
-          c.lineTo(w * 0.652, gY * 0.345);
+          c.moveTo(w * 0.61, gY * 0.27);
+          c.lineTo(w * 0.74, gY * 0.49);
+          c.lineTo(w * 0.67, gY);
+          c.lineTo(w * 0.58, gY);
           c.closePath();
           c.fill();
 
+          // Snow cap on Damavand
+          c.fillStyle = 'rgba(242, 246, 255, 0.32)';
+          c.beginPath();
+          c.moveTo(w * 0.61, gY * 0.27);
+          c.lineTo(w * 0.566, gY * 0.352);
+          c.lineTo(w * 0.598, gY * 0.336);
+          c.lineTo(w * 0.625, gY * 0.358);
+          c.lineTo(w * 0.654, gY * 0.342);
+          c.closePath();
+          c.fill();
+
+          // Warm valley mist band between peaks & foothills
+          const mist = c.createLinearGradient(0, gY * 0.62, 0, gY);
+          mist.addColorStop(0, 'rgba(88, 68, 56, 0)');
+          mist.addColorStop(1, 'rgba(130, 92, 64, 0.22)');
+          c.fillStyle = mist;
+          c.fillRect(0, gY * 0.62, w, gY * 0.38);
+
           // Closer dark ridge
-          c.fillStyle = '#1D293F';
+          c.fillStyle = '#1B273C';
           c.beginPath();
           c.moveTo(0, gY);
-          c.lineTo(w * 0.18, gY * 0.73);
-          c.lineTo(w * 0.38, gY * 0.81);
-          c.lineTo(w * 0.58, gY * 0.68);
-          c.lineTo(w * 0.78, gY * 0.78);
-          c.lineTo(w, gY * 0.69);
+          c.lineTo(w * 0.18, gY * 0.72);
+          c.lineTo(w * 0.38, gY * 0.80);
+          c.lineTo(w * 0.58, gY * 0.67);
+          c.lineTo(w * 0.78, gY * 0.77);
+          c.lineTo(w, gY * 0.68);
           c.lineTo(w, gY);
           c.closePath();
           c.fill();
 
           // Distant Persian Cypresses (Sarv) silhouettes
-          const cypressX = [0.24, 0.32, 0.72, 0.86];
-          c.fillStyle = '#132029';
+          const cypressX = [0.23, 0.31, 0.44, 0.71, 0.84];
+          c.fillStyle = '#12202A';
           for (let i = 0; i < cypressX.length; i++) {
             const cx = w * cypressX[i];
-            const ch = Math.max(22, gY * 0.14);
+            const ch = Math.max(20, gY * (0.12 + (i % 2) * 0.035));
             c.beginPath();
             c.moveTo(cx, gY - ch);
             c.quadraticCurveTo(cx + 8, gY - ch * 0.35, cx + 5, gY);
@@ -3443,78 +3470,175 @@
             c.fill();
           }
 
-          // 3. Battlefield Sandstone & Cobble Road
+          // Jagged dark monolith crags at the far right enemy spawn ridge
+          c.fillStyle = '#16111E';
+          c.beginPath();
+          c.moveTo(w * 0.90, gY);
+          c.lineTo(w * 0.94, gY * 0.72);
+          c.lineTo(w * 0.965, gY * 0.80);
+          c.lineTo(w * 0.99, gY * 0.64);
+          c.lineTo(w, gY * 0.70);
+          c.lineTo(w, gY);
+          c.closePath();
+          c.fill();
+
+          // 3. 2.5D Battlefield Sandstone & Cobble Road
+          const groundH = h - gY;
           const groundGrad = c.createLinearGradient(0, gY, 0, h);
-          groundGrad.addColorStop(0, '#4F3C2C');
-          groundGrad.addColorStop(0.28, '#3B2C20');
-          groundGrad.addColorStop(1, '#201813');
+          groundGrad.addColorStop(0, '#5A4331');
+          groundGrad.addColorStop(0.22, '#473426');
+          groundGrad.addColorStop(0.65, '#33251B');
+          groundGrad.addColorStop(1, '#1C140F');
           c.fillStyle = groundGrad;
-          c.fillRect(0, gY, w, h - gY);
+          c.fillRect(0, gY, w, groundH);
 
-          // Horizon rim line
-          c.fillStyle = '#73573E';
-          c.fillRect(0, gY, w, 3);
+          // Stone curb / sunlit rim at horizon line
+          c.fillStyle = '#856648';
+          c.fillRect(0, gY, w, 2.5);
+          c.fillStyle = 'rgba(0, 0, 0, 0.25)';
+          c.fillRect(0, gY + 2.5, w, 3);
 
-          // Subtle flagstones along road
-          c.fillStyle = 'rgba(255, 224, 178, 0.06)';
-          const roadBandY = gY + (h - gY) * 0.24;
-          for (let sx = 0; sx < w; sx += 44) {
-            c.fillRect(sx + 6, roadBandY, 26, 4);
-            c.fillRect(sx + 22, roadBandY + 14, 18, 3);
+          // Subtle 2.5D perspective flagstones & cart-worn road tracks
+          c.fillStyle = 'rgba(255, 224, 178, 0.065)';
+          const roadBandY = gY + groundH * 0.20;
+          for (let sx = 0; sx < w; sx += 46) {
+            c.fillRect(sx + 6, roadBandY, 26, 3.5);
+            c.fillRect(sx + 20, roadBandY + 13, 22, 4);
+            c.fillRect(sx + 4, roadBandY + 28, 30, 4.5);
           }
+          c.fillStyle = 'rgba(18, 12, 8, 0.16)';
+          c.fillRect(0, gY + groundH * 0.34, w, 5);
+          c.fillRect(0, gY + groundH * 0.56, w, 6);
 
-          // 4. Static Persian Citadel Structure on the Left
+          // 4. Detailed 2.5D Persian Citadel Structure on the Left
           const wallPx = this.wx(CONFIG.WALL_X);
-          const fortW = Math.max(46, wallPx * 0.92);
+          const fortW = Math.max(48, wallPx * 0.94);
           const fortLeft = Math.max(0, wallPx - fortW);
           const fortH = Math.min(gY * 0.62, Math.max(92, h * 0.36));
           const fortTop = gY - fortH;
+          const bevelW = Math.max(8, fortW * 0.12);
 
-          // Back Keep Tower
-          const keepW = fortW * 0.56;
-          const keepH = fortH * 1.24;
-          const keepTop = gY - keepH;
-          c.fillStyle = '#7A634A';
-          c.fillRect(fortLeft, keepTop, keepW, keepH);
-          // Turquoise dome on keep
-          c.fillStyle = '#14919B';
+          // Ground shadow cast by Citadel onto the cobble road
+          c.fillStyle = 'rgba(8, 12, 22, 0.42)';
           c.beginPath();
-          c.arc(fortLeft + keepW * 0.5, keepTop, keepW * 0.42, Math.PI, 0);
+          c.moveTo(fortLeft, gY);
+          c.lineTo(wallPx + 18, gY);
+          c.lineTo(wallPx + 6, gY + 16);
+          c.lineTo(fortLeft, gY + 16);
+          c.closePath();
           c.fill();
-          c.strokeStyle = '#E5A93C';
+
+          // Back Keep Tower (with 2.5D sunlit/shadow faces)
+          const keepW = fortW * 0.56;
+          const keepH = fortH * 1.26;
+          const keepTop = gY - keepH;
+          const keepGrad = c.createLinearGradient(fortLeft, 0, fortLeft + keepW, 0);
+          keepGrad.addColorStop(0, '#6B553E');
+          keepGrad.addColorStop(0.7, '#876C50');
+          keepGrad.addColorStop(1, '#584431');
+          c.fillStyle = keepGrad;
+          c.fillRect(fortLeft, keepTop, keepW, keepH);
+
+          // Keep stone window & gold trim
+          c.fillStyle = '#211813';
+          c.beginPath();
+          c.arc(fortLeft + keepW * 0.46, keepTop + 18, 4.5, Math.PI, 0);
+          c.lineTo(fortLeft + keepW * 0.46 + 4.5, keepTop + 28);
+          c.lineTo(fortLeft + keepW * 0.46 - 4.5, keepTop + 28);
+          c.closePath();
+          c.fill();
+
+          // Turquoise glazed dome on keep with specular highlight
+          const domeCx = fortLeft + keepW * 0.48;
+          const domeR = keepW * 0.42;
+          c.fillStyle = '#0F7B86';
+          c.beginPath();
+          c.arc(domeCx, keepTop, domeR, Math.PI, 0);
+          c.fill();
+          c.fillStyle = '#22B8CF';
+          c.beginPath();
+          c.arc(domeCx - domeR * 0.22, keepTop - domeR * 0.15, domeR * 0.55, Math.PI * 1.05, Math.PI * 1.75);
+          c.fill();
+          c.fillStyle = '#E5A93C';
+          c.fillRect(domeCx - domeR - 1, keepTop - 2, domeR * 2 + 2, 3);
+          c.strokeStyle = '#F7C868';
           c.lineWidth = 2;
           c.beginPath();
-          c.moveTo(fortLeft + keepW * 0.5, keepTop - keepW * 0.42);
-          c.lineTo(fortLeft + keepW * 0.5, keepTop - keepW * 0.66);
+          c.moveTo(domeCx, keepTop - domeR);
+          c.lineTo(domeCx, keepTop - domeR * 1.58);
           c.stroke();
+          c.fillStyle = '#FFF3C4';
+          c.beginPath();
+          c.arc(domeCx, keepTop - domeR * 1.58, 2.2, 0, Math.PI * 2);
+          c.fill();
 
-          // Main Bastion Wall
-          const wallGrad = c.createLinearGradient(fortLeft, 0, wallPx, 0);
-          wallGrad.addColorStop(0, '#8E7355');
-          wallGrad.addColorStop(1, '#B3936E');
+          // Main Bastion Wall + 2.5D Front Bevel Return
+          const frontW = Math.max(24, fortW - bevelW);
+          const wallGrad = c.createLinearGradient(fortLeft, 0, fortLeft + frontW, 0);
+          wallGrad.addColorStop(0, '#856A4E');
+          wallGrad.addColorStop(0.75, '#AF8E69');
+          wallGrad.addColorStop(1, '#C2A079');
           c.fillStyle = wallGrad;
-          c.fillRect(fortLeft, fortTop, fortW, fortH);
+          c.fillRect(fortLeft, fortTop, frontW, fortH);
 
-          // Turquoise Glazed Tile Frieze Band
-          c.fillStyle = '#158A96';
-          c.fillRect(fortLeft, fortTop + 12, fortW, 10);
-          c.fillStyle = '#E5A93C';
-          for (let tx = fortLeft + 4; tx < wallPx - 6; tx += 10) {
-            c.fillRect(tx, fortTop + 15, 4, 4);
+          // Darker 2.5D side-facing bastion thickness on right edge
+          c.fillStyle = '#6D553D';
+          c.fillRect(fortLeft + frontW, fortTop + 2, bevelW, fortH - 2);
+          c.fillStyle = 'rgba(255, 232, 195, 0.18)';
+          c.fillRect(fortLeft + frontW - 1.5, fortTop, 1.5, fortH);
+
+          // Stone Ashlar Masonry Lines & Staggered Courses
+          c.strokeStyle = 'rgba(42, 29, 19, 0.28)';
+          c.lineWidth = 1;
+          const courseH = Math.max(10, fortH / 7);
+          for (let row = 0, yPos = fortTop + 26; yPos < gY - 4; row++, yPos += courseH) {
+            c.beginPath();
+            c.moveTo(fortLeft, yPos);
+            c.lineTo(wallPx, yPos);
+            c.stroke();
+            const offset = (row % 2) * 10;
+            for (let bx = fortLeft + 8 + offset; bx < fortLeft + frontW - 4; bx += 20) {
+              c.beginPath();
+              c.moveTo(bx, yPos);
+              c.lineTo(bx, Math.min(gY, yPos + courseH));
+              c.stroke();
+            }
           }
 
-          // Crenellations (Merlons) along top of wall
-          c.fillStyle = '#A88864';
+          // Turquoise & Gold Glazed Kashi Tile Frieze Band
+          c.fillStyle = '#127D89';
+          c.fillRect(fortLeft, fortTop + 11, fortW, 11);
+          c.fillStyle = '#0D5E68';
+          c.fillRect(fortLeft + frontW, fortTop + 11, bevelW, 11);
+          c.fillStyle = '#F7C868';
+          for (let tx = fortLeft + 4; tx < wallPx - 6; tx += 10) {
+            c.fillRect(tx, fortTop + 14.5, 4, 4);
+          }
+
+          // Corbelled Parapet Cornice + Crenellations (Merlons) with 2.5D shadow edges
+          c.fillStyle = '#735A40';
+          c.fillRect(fortLeft, fortTop - 2, fortW + 2, 4);
           const merlonW = Math.max(8, fortW / 6);
           for (let mxPos = fortLeft; mxPos < wallPx - 4; mxPos += merlonW * 1.45) {
-            c.fillRect(mxPos, fortTop - 10, merlonW, 10);
+            c.fillStyle = '#B89670';
+            c.fillRect(mxPos, fortTop - 11, merlonW, 10);
+            c.fillStyle = '#7A6045';
+            c.fillRect(mxPos + merlonW - 3, fortTop - 11, 3, 10);
+            c.fillStyle = 'rgba(255, 240, 210, 0.25)';
+            c.fillRect(mxPos, fortTop - 11, merlonW, 2);
           }
 
-          // Pointed Persian Iwan Gate Arch
-          const gateW = Math.min(28, fortW * 0.36);
-          const gateH = Math.min(46, fortH * 0.46);
-          const gateX = wallPx - gateW - 4;
-          c.fillStyle = '#251B16';
+          // Arrow slits (loopholes)
+          c.fillStyle = '#241A15';
+          for (let sx = fortLeft + 10; sx < fortLeft + frontW - 28; sx += 18) {
+            c.fillRect(sx, fortTop + 32, 3, 14);
+          }
+
+          // Ornate Pointed Persian Iwan Gate Arch with Depth
+          const gateW = Math.min(30, fortW * 0.38);
+          const gateH = Math.min(48, fortH * 0.48);
+          const gateX = Math.max(fortLeft + 4, wallPx - gateW - bevelW * 0.6);
+          c.fillStyle = '#1B130F';
           c.beginPath();
           c.moveTo(gateX, gY);
           c.lineTo(gateX, gY - gateH * 0.6);
@@ -3522,8 +3646,23 @@
           c.lineTo(gateX + gateW, gY);
           c.closePath();
           c.fill();
-          c.strokeStyle = '#14919B';
-          c.lineWidth = 2;
+          // Inner recessed portcullis ribs
+          c.strokeStyle = 'rgba(130, 96, 62, 0.35)';
+          c.lineWidth = 1.5;
+          c.beginPath();
+          c.moveTo(gateX + gateW * 0.35, gY - gateH * 0.72);
+          c.lineTo(gateX + gateW * 0.35, gY);
+          c.moveTo(gateX + gateW * 0.65, gY - gateH * 0.72);
+          c.lineTo(gateX + gateW * 0.65, gY);
+          c.stroke();
+          // Turquoise arch trim
+          c.strokeStyle = '#1CA3B0';
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.moveTo(gateX, gY);
+          c.lineTo(gateX, gY - gateH * 0.6);
+          c.quadraticCurveTo(gateX + gateW * 0.5, gY - gateH, gateX + gateW, gY - gateH * 0.6);
+          c.lineTo(gateX + gateW, gY);
           c.stroke();
 
           c.restore();
@@ -3538,53 +3677,70 @@
           const uScale = this.unitScale();
           const wallPx = this.wx(CONFIG.WALL_X);
           const gY = this.groundY;
+          const laneSpread = Math.min(26, this.viewH * 0.055);
 
-          // Dynamic Citadel Banner & Parapet Brazier Flame
+          // Dynamic Citadel Banner & Parapet Brazier Torch Lighting
           const fortH = Math.min(gY * 0.62, Math.max(92, this.viewH * 0.36));
           const fortTop = gY - fortH;
           const bannerX = Math.max(14, wallPx - 16);
           const waveFlap = Math.sin(time * (state.bannerTimer > 0 ? 11 : 5.2)) * 3.5;
           if (state.bannerTimer > 0) {
-            const auraPulse = 0.24 + Math.sin(time * 9) * 0.08;
+            const auraPulse = 0.26 + Math.sin(time * 9) * 0.08;
             c.fillStyle = `rgba(247, 200, 104, ${auraPulse})`;
             c.beginPath();
-            c.arc(bannerX + 8, fortTop - 27, 24, 0, Math.PI * 2);
+            c.arc(bannerX + 8, fortTop - 27, 26, 0, Math.PI * 2);
             c.fill();
           }
           c.strokeStyle = state.bannerTimer > 0 ? '#FFE58F' : '#E5A93C';
           c.lineWidth = state.bannerTimer > 0 ? 2.6 : 2;
           c.beginPath();
           c.moveTo(bannerX, fortTop - 8);
-          c.lineTo(bannerX, fortTop - 36);
+          c.lineTo(bannerX, fortTop - 37);
           c.stroke();
-          c.fillStyle = state.bannerTimer > 0 ? '#D94136' : '#B8332A';
+          c.fillStyle = state.bannerTimer > 0 ? '#E5483B' : '#B8332A';
           c.beginPath();
-          c.moveTo(bannerX, fortTop - 35);
-          c.quadraticCurveTo(bannerX + 12, fortTop - 33 + waveFlap, bannerX + 22, fortTop - 27 + waveFlap * 0.6);
-          c.lineTo(bannerX, fortTop - 20);
+          c.moveTo(bannerX, fortTop - 36);
+          c.quadraticCurveTo(bannerX + 12, fortTop - 34 + waveFlap, bannerX + 23, fortTop - 28 + waveFlap * 0.6);
+          c.lineTo(bannerX, fortTop - 21);
           c.closePath();
           c.fill();
+          c.fillStyle = '#F7C868';
+          c.fillRect(bannerX + 2, fortTop - 30, 4, 3);
 
-          // Brazier Torch Flame on wall edge
+          // Brazier Torch Bowl & Warm Atmospheric Glow
           const flicker = 0.85 + Math.sin(time * 17) * 0.15;
-          c.fillStyle = 'rgba(247, 178, 56, 0.25)';
+          c.fillStyle = '#4A3A30';
+          c.fillRect(wallPx - 7, fortTop - 10, 6, 4);
+          c.fillStyle = `rgba(255, 173, 51, ${0.12 * flicker})`;
           c.beginPath();
-          c.arc(wallPx - 4, fortTop - 13, 10 * flicker, 0, Math.PI * 2);
+          c.arc(wallPx - 4, fortTop - 13, 28 * flicker, 0, Math.PI * 2);
           c.fill();
-          c.fillStyle = '#FFAD33';
+          c.fillStyle = 'rgba(247, 178, 56, 0.32)';
           c.beginPath();
-          c.arc(wallPx - 4, fortTop - 13, 4 * flicker, 0, Math.PI * 2);
+          c.arc(wallPx - 4, fortTop - 13, 11 * flicker, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#FFAE33';
+          c.beginPath();
+          c.arc(wallPx - 4, fortTop - 14, 4.2 * flicker, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#FFF3C4';
+          c.beginPath();
+          c.arc(wallPx - 4, fortTop - 14, 2 * flicker, 0, Math.PI * 2);
           c.fill();
 
           // Wall damage overlay cracks if below 65% HP
           const wallRatio = state.wallHp / state.wallMaxHp;
           if (wallRatio < 0.65) {
-            c.strokeStyle = `rgba(25, 16, 14, ${0.7 - wallRatio * 0.6})`;
+            c.strokeStyle = `rgba(25, 16, 14, ${0.72 - wallRatio * 0.6})`;
             c.lineWidth = 2;
             c.beginPath();
             c.moveTo(wallPx - 2, fortTop + fortH * 0.3);
             c.lineTo(wallPx - 14, fortTop + fortH * 0.45);
             c.lineTo(wallPx - 8, fortTop + fortH * 0.62);
+            if (wallRatio < 0.35) {
+              c.moveTo(wallPx - 18, fortTop + fortH * 0.55);
+              c.lineTo(wallPx - 26, fortTop + fortH * 0.72);
+            }
             c.stroke();
           }
 
@@ -3607,7 +3763,6 @@
           c.lineTo(rallyPx, gY + Math.min(34, this.viewH * 0.085));
           c.stroke();
           c.setLineDash([]);
-          // Small brass rally post above horizon
           c.strokeStyle = `rgba(247, 200, 104, ${rallyPulse + 0.18})`;
           c.lineWidth = 1.6;
           c.beginPath();
@@ -3623,7 +3778,7 @@
           c.fill();
           c.restore();
 
-          // Draw units sorted by laneY for clean depth overlap
+          // Draw units sorted by laneY for clean 2.5D depth overlap
           const rallied = state.bannerTimer > 0;
           const actors = state.allies.concat(state.enemies);
           actors.sort((a, b) => a.laneY - b.laneY);
@@ -3631,16 +3786,18 @@
           for (let i = 0; i < actors.length; i++) {
             const act = actors[i];
             const px = this.wx(act.x);
-            const py = gY + act.laneY * Math.min(26, this.viewH * 0.055);
-            this.drawActor(c, act, px, py, uScale, time, rallied);
+            const py = gY + act.laneY * laneSpread;
+            const depthScale = 1 + act.laneY * 0.11;
+            this.drawActor(c, act, px, py, uScale * depthScale, time, rallied);
           }
 
-          // Projectiles
+          // Projectiles + Grounded Shadows
           for (let i = 0; i < state.projectiles.length; i++) {
             const p = state.projectiles[i];
             const px = this.wx(p.x);
-            const py = gY + p.yOffset * Math.min(26, this.viewH * 0.055) - p.arcHeight * uScale;
-            this.drawProjectile(c, p, px, py, uScale);
+            const groundPy = gY + p.yOffset * laneSpread;
+            const py = groundPy - p.arcHeight * uScale;
+            this.drawProjectile(c, p, px, py, groundPy, uScale * (1 + p.yOffset * 0.08));
           }
 
           // Sacred Fire Blast
@@ -3657,8 +3814,9 @@
           for (let i = 0; i < state.coins.length; i++) {
             const coin = state.coins[i];
             const cx = this.wx(coin.x);
-            const cy = gY + coin.laneY * Math.min(26, this.viewH * 0.055) - coin.yLift * uScale;
-            this.drawCoin(c, coin, cx, cy, uScale, time);
+            const groundCy = gY + coin.laneY * laneSpread;
+            const cy = groundCy - coin.yLift * uScale;
+            this.drawCoin(c, coin, cx, cy, groundCy, uScale);
           }
 
           // Particles
@@ -3696,213 +3854,417 @@
         drawActor(c, a, x, y, globalScale, time, rallied) {
           const s = globalScale * a.scale;
           const dir = a.side === 'ally' ? (a.facing || 1) : -1;
-          const bob = a.state === 'move' ? Math.abs(Math.sin(time * (rallied && a.side === 'ally' ? 12.5 : 9) + a.seed)) * 3 * s : 0;
+          const isMoving = a.state === 'move';
+          const moveSpeed = rallied && a.side === 'ally' ? 12.5 : 9;
+          const bob = isMoving ? Math.abs(Math.sin(time * moveSpeed + a.seed)) * 3 * s : 0;
+          const stride = isMoving ? Math.sin(time * moveSpeed + a.seed) : 0;
           const atkSwing = a.atkAnim > 0 ? Math.sin((1 - a.atkAnim) * Math.PI) : 0;
+          const isMounted = a.kind === 'aswaran' || a.kind === 'divsalar';
 
-          // Ground shadow + subtle golden banner aura when Kaveh's Banner rallies allies
+          // Soft Two-Layer 2.5D Elliptical Ground Shadow
+          const shW = (a.isBoss ? 17 : isMounted ? 17.5 : 11.5) * s * (1 - bob * 0.015);
+          const shH = (a.isBoss ? 5.6 : isMounted ? 5.4 : 3.9) * s * (1 - bob * 0.015);
+          c.fillStyle = 'rgba(5, 8, 16, 0.22)';
+          c.beginPath();
+          c.ellipse(x, y + 2.4 * s, shW * 1.24, shH * 1.28, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = 'rgba(5, 8, 16, 0.46)';
+          c.beginPath();
+          c.ellipse(x, y + 2 * s, shW * 0.85, shH * 0.85, 0, 0, Math.PI * 2);
+          c.fill();
+
           if (a.side === 'ally' && rallied) {
-            c.fillStyle = 'rgba(247, 200, 104, 0.28)';
+            c.fillStyle = 'rgba(247, 200, 104, 0.22)';
             c.beginPath();
-            c.ellipse(x, y + 2 * s, 14.5 * s, 5.2 * s, 0, 0, Math.PI * 2);
+            c.ellipse(x, y + 2 * s, shW * 1.32, shH * 1.32, 0, 0, Math.PI * 2);
             c.fill();
-            c.strokeStyle = 'rgba(255, 229, 143, 0.65)';
+            c.strokeStyle = 'rgba(255, 229, 143, 0.72)';
             c.lineWidth = 1.2 * s;
             c.stroke();
-          } else {
-            c.fillStyle = 'rgba(0, 0, 0, 0.35)';
-            c.beginPath();
-            c.ellipse(x, y + 2 * s, 11 * s, 3.8 * s, 0, 0, Math.PI * 2);
-            c.fill();
           }
 
           c.save();
           c.translate(x, y - bob);
           c.scale(dir, 1);
 
-          // Hit flash tint
           const hit = a.hitFlash > 0;
 
           if (a.side === 'ally') {
             if (a.kind === 'sarbaz') {
-              // Legs
-              c.strokeStyle = '#2A3B59';
-              c.lineWidth = 3 * s;
+              // Articulated Striding Legs & Greaves
+              c.strokeStyle = '#1F2C45';
+              c.lineWidth = 2.8 * s;
+              c.lineCap = 'round';
               c.beginPath();
-              c.moveTo(-3 * s, 0);
-              c.lineTo(-4 * s, -8 * s);
-              c.moveTo(3 * s, 0);
-              c.lineTo(4 * s, -8 * s);
+              c.moveTo(-2.5 * s, -8 * s);
+              c.lineTo((-3 - stride * 3.5) * s, 0);
+              c.moveTo(2.5 * s, -8 * s);
+              c.lineTo((3 + stride * 3.5) * s, 0);
               c.stroke();
 
-              // Tunic (Turquoise & Crimson sash)
-              c.fillStyle = hit ? '#FFFFFF' : '#14919B';
-              c.fillRect(-6 * s, -22 * s, 12 * s, 15 * s);
-              c.fillStyle = '#B8332A';
-              c.fillRect(-6 * s, -12 * s, 12 * s, 3 * s);
-
-              // Pointed Persian Kulah-Khud Helmet
-              c.fillStyle = hit ? '#FFFFFF' : '#D5DCE6';
+              // Crimson Cloak Skirt
+              c.fillStyle = hit ? '#FFFFFF' : '#8F241D';
               c.beginPath();
-              c.arc(0, -25 * s, 5.5 * s, Math.PI, 0);
-              c.lineTo(0, -34 * s);
+              c.moveTo(-5.5 * s, -20 * s);
+              c.lineTo(-9.5 * s, -4 * s);
+              c.lineTo(-3 * s, -6 * s);
               c.closePath();
               c.fill();
-              // Red plume
-              c.fillStyle = '#D94136';
-              c.fillRect(-1.2 * s, -37 * s, 2.4 * s, 4 * s);
 
-              // Shamshir (Curved Scimitar)
-              c.save();
-              c.translate(4 * s, -17 * s);
-              c.rotate(-0.4 + atkSwing * 1.45);
-              c.strokeStyle = '#EBF2F7';
-              c.lineWidth = 2.4 * s;
+              // Tunic & Shaded Lamellar Chest
+              c.fillStyle = hit ? '#FFFFFF' : '#127D87';
               c.beginPath();
-              c.moveTo(0, 0);
-              c.quadraticCurveTo(10 * s, -6 * s, 15 * s, -13 * s);
+              c.moveTo(-6 * s, -8 * s);
+              c.lineTo(-5.5 * s, -22 * s);
+              c.lineTo(5.5 * s, -22 * s);
+              c.lineTo(6 * s, -8 * s);
+              c.closePath();
+              c.fill();
+              // Sunlit shoulder highlight + crimson waist sash
+              c.fillStyle = hit ? '#FFFFFF' : '#1CA9B5';
+              c.fillRect(-4 * s, -22 * s, 5 * s, 8 * s);
+              c.fillStyle = '#C9382E';
+              c.fillRect(-6 * s, -12 * s, 12 * s, 3 * s);
+              c.fillStyle = '#E5A93C';
+              c.fillRect(-5 * s, -12 * s, 3 * s, 2.5 * s);
+
+              // Face & Pointed Persian Kulah-Khud Helmet with Nasal Guard
+              c.fillStyle = hit ? '#FFFFFF' : '#E5BFA0';
+              c.beginPath();
+              c.arc(0.5 * s, -25.2 * s, 4.4 * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = hit ? '#FFFFFF' : '#C8D2DE';
+              c.beginPath();
+              c.arc(0, -25.8 * s, 5.6 * s, Math.PI, 0);
+              c.lineTo(0, -35.5 * s);
+              c.closePath();
+              c.fill();
+              c.fillStyle = '#9BA7B8';
+              c.fillRect(0.8 * s, -31 * s, 3 * s, 5 * s);
+              c.fillStyle = '#E5A93C';
+              c.fillRect(-5.6 * s, -26.5 * s, 11.2 * s, 1.8 * s);
+              // Red Horsehair Plume
+              c.fillStyle = '#D94136';
+              c.beginPath();
+              c.moveTo(-1 * s, -35 * s);
+              c.quadraticCurveTo(-5 * s, -40 * s, -6 * s, -33 * s);
+              c.closePath();
+              c.fill();
+
+              // Long Persian Neyzeh Spear (thrusts forward on attack)
+              c.save();
+              c.translate((2 + atkSwing * 6.5) * s, -17 * s);
+              c.rotate(-0.14 + atkSwing * 0.16);
+              c.strokeStyle = '#7C5332';
+              c.lineWidth = 2.1 * s;
+              c.beginPath();
+              c.moveTo(-12 * s, 2 * s);
+              c.lineTo(16 * s, -2.5 * s);
+              c.stroke();
+              // Steel spearhead + red tassel
+              c.fillStyle = '#EBF2F7';
+              c.beginPath();
+              c.moveTo(15 * s, -4.4 * s);
+              c.lineTo(23 * s, -3.2 * s);
+              c.lineTo(15.5 * s, -0.4 * s);
+              c.closePath();
+              c.fill();
+              c.fillStyle = '#D94136';
+              c.fillRect(11.5 * s, -1.8 * s, 2.5 * s, 3.5 * s);
+              c.restore();
+
+              // Round Gilded Sipar Shield (layered rim + turquoise boss)
+              c.fillStyle = '#B87E1A';
+              c.beginPath();
+              c.arc(5 * s, -14 * s, 6.6 * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#E5A93C';
+              c.beginPath();
+              c.arc(5.4 * s, -14.2 * s, 5.4 * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#14919B';
+              c.beginPath();
+              c.arc(5.6 * s, -14.2 * s, 2.7 * s, 0, Math.PI * 2);
+              c.fill();
+            } else if (a.kind === 'kamandar') {
+              // Striding Boots
+              c.strokeStyle = '#23324D';
+              c.lineWidth = 2.6 * s;
+              c.lineCap = 'round';
+              c.beginPath();
+              c.moveTo(-2 * s, -8 * s);
+              c.lineTo((-2.5 - stride * 3.2) * s, 0);
+              c.moveTo(2 * s, -8 * s);
+              c.lineTo((2.5 + stride * 3.2) * s, 0);
+              c.stroke();
+
+              // Back Quiver with Feathered Arrow Tips
+              c.save();
+              c.translate(-4.5 * s, -17 * s);
+              c.rotate(-0.35);
+              c.fillStyle = '#7D4E2B';
+              c.fillRect(-2.5 * s, -9 * s, 4.5 * s, 13 * s);
+              c.fillStyle = '#E5A93C';
+              c.fillRect(-2.5 * s, -9 * s, 4.5 * s, 2 * s);
+              c.strokeStyle = '#F5ECD7';
+              c.lineWidth = 1.2 * s;
+              c.beginPath();
+              c.moveTo(-1.2 * s, -9 * s);
+              c.lineTo(-1.5 * s, -13 * s);
+              c.moveTo(0.8 * s, -9 * s);
+              c.lineTo(1 * s, -13.5 * s);
               c.stroke();
               c.restore();
 
-              // Round Gilded Sipar Shield
-              c.fillStyle = '#E5A93C';
+              // Archer Tunic & Leather Bracer Coat
+              c.fillStyle = hit ? '#FFFFFF' : '#1D526E';
               c.beginPath();
-              c.arc(5 * s, -14 * s, 6.2 * s, 0, Math.PI * 2);
+              c.moveTo(-5.2 * s, -7 * s);
+              c.lineTo(-4.8 * s, -22 * s);
+              c.lineTo(4.8 * s, -22 * s);
+              c.lineTo(5.2 * s, -7 * s);
+              c.closePath();
               c.fill();
-              c.fillStyle = '#14919B';
-              c.beginPath();
-              c.arc(5 * s, -14 * s, 3.2 * s, 0, Math.PI * 2);
-              c.fill();
-            } else if (a.kind === 'kamandar') {
-              // Archer Tunic
-              c.fillStyle = hit ? '#FFFFFF' : '#1F5673';
-              c.fillRect(-5 * s, -22 * s, 10 * s, 18 * s);
+              c.fillStyle = '#297296';
+              c.fillRect(-4 * s, -22 * s, 4 * s, 9 * s);
               c.fillStyle = '#E5A93C';
-              c.fillRect(-5 * s, -12 * s, 10 * s, 2.5 * s);
+              c.fillRect(-5.2 * s, -12 * s, 10.4 * s, 2.4 * s);
 
-              // Head & Hooded Cap
+              // Head, Beard & Hooded Persian Cap
               c.fillStyle = hit ? '#FFFFFF' : '#E8C59E';
               c.beginPath();
-              c.arc(0, -26 * s, 4.8 * s, 0, Math.PI * 2);
+              c.arc(0.4 * s, -25.8 * s, 4.6 * s, 0, Math.PI * 2);
               c.fill();
               c.fillStyle = '#14919B';
               c.beginPath();
-              c.arc(-1 * s, -27 * s, 5.2 * s, Math.PI * 0.8, Math.PI * 2.1);
+              c.arc(-0.8 * s, -27 * s, 5.2 * s, Math.PI * 0.78, Math.PI * 2.08);
               c.fill();
+              c.fillStyle = '#E5A93C';
+              c.fillRect(-4 * s, -28.2 * s, 7 * s, 1.5 * s);
 
-              // Recurved Composite Bow
-              c.strokeStyle = '#E5A93C';
-              c.lineWidth = 2.2 * s;
+              // Recurved Composite Bow + Drawn String + Arrow
+              c.strokeStyle = '#C98A28';
+              c.lineWidth = 2.6 * s;
               c.beginPath();
-              c.arc(6 * s, -17 * s, 9 * s, -Math.PI * 0.45, Math.PI * 0.45);
+              c.arc(6 * s, -17 * s, 9.2 * s, -Math.PI * 0.44, Math.PI * 0.44);
               c.stroke();
-              // Bowstring
+              c.strokeStyle = '#F7C868';
+              c.lineWidth = 1.4 * s;
+              c.beginPath();
+              c.arc(6.3 * s, -17 * s, 8.8 * s, -Math.PI * 0.38, Math.PI * 0.38);
+              c.stroke();
+              // String
+              const pullX = (5 - atkSwing * 4.5) * s;
               c.strokeStyle = '#F5ECD7';
               c.lineWidth = 1 * s;
               c.beginPath();
-              c.moveTo(7 * s, -25.5 * s);
-              c.lineTo((4 - atkSwing * 4) * s, -17 * s);
-              c.lineTo(7 * s, -8.5 * s);
+              c.moveTo(7.4 * s, -25.5 * s);
+              c.lineTo(pullX, -17 * s);
+              c.lineTo(7.4 * s, -8.5 * s);
               c.stroke();
+              if (atkSwing > 0.1) {
+                c.strokeStyle = '#F7C868';
+                c.lineWidth = 1.6 * s;
+                c.beginPath();
+                c.moveTo(pullX, -17 * s);
+                c.lineTo(15.5 * s, -17 * s);
+                c.stroke();
+              }
             } else if (a.kind === 'aswaran') {
-              // Armored Warhorse Body
-              c.fillStyle = hit ? '#FFFFFF' : '#7A4228';
-              c.beginPath();
-              c.ellipse(0, -13 * s, 15 * s, 7.5 * s, 0, 0, Math.PI * 2);
-              c.fill();
-              // Gold & Turquoise Barding Cloth
-              c.fillStyle = '#14919B';
-              c.fillRect(-10 * s, -17 * s, 20 * s, 8 * s);
-              c.strokeStyle = '#E5A93C';
-              c.lineWidth = 1.5 * s;
-              c.strokeRect(-10 * s, -17 * s, 20 * s, 8 * s);
+              const horseStride = isMoving ? Math.sin(time * 14 + a.seed) * 4.5 * s : 0;
 
-              // Horse Head & Neck
-              c.fillStyle = hit ? '#FFFFFF' : '#7A4228';
+              // Flowing Horse Tail
+              c.strokeStyle = '#3B1E12';
+              c.lineWidth = 3 * s;
               c.beginPath();
-              c.moveTo(10 * s, -15 * s);
-              c.lineTo(17 * s, -25 * s);
-              c.lineTo(22 * s, -21 * s);
-              c.lineTo(14 * s, -10 * s);
+              c.moveTo(-14 * s, -14 * s);
+              c.quadraticCurveTo((-19 - (isMoving ? 2 : 0)) * s, -11 * s, -17 * s, -5 * s);
+              c.stroke();
+
+              // Back Legs (darker for 2.5D depth)
+              c.strokeStyle = '#472314';
+              c.lineWidth = 2.8 * s;
+              c.lineCap = 'round';
+              c.beginPath();
+              c.moveTo(-8 * s, -9 * s);
+              c.lineTo((-10 + horseStride * 0.85) * s, 0);
+              c.moveTo(8 * s, -9 * s);
+              c.lineTo((10 - horseStride * 0.85) * s, 0);
+              c.stroke();
+
+              // Warhorse Muscled Body + Shading
+              c.fillStyle = hit ? '#FFFFFF' : '#7D442A';
+              c.beginPath();
+              c.ellipse(0, -13.5 * s, 15.5 * s, 7.8 * s, 0, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = hit ? '#FFFFFF' : '#965738';
+              c.beginPath();
+              c.ellipse(-1 * s, -15.5 * s, 11 * s, 4 * s, 0, 0, Math.PI * 2);
+              c.fill();
+
+              // Turquoise & Gilded Scale Barding Cloth
+              c.fillStyle = '#127D87';
+              c.beginPath();
+              c.moveTo(-11 * s, -18 * s);
+              c.lineTo(11 * s, -18 * s);
+              c.lineTo(10 * s, -8.5 * s);
+              c.lineTo(-10 * s, -8.5 * s);
+              c.closePath();
+              c.fill();
+              c.strokeStyle = '#E5A93C';
+              c.lineWidth = 1.6 * s;
+              c.stroke();
+
+              // Front Legs
+              c.strokeStyle = '#5F301B';
+              c.lineWidth = 2.9 * s;
+              c.beginPath();
+              c.moveTo(-10 * s, -8 * s);
+              c.lineTo((-12 - horseStride) * s, 0);
+              c.moveTo(10 * s, -8 * s);
+              c.lineTo((11.5 + horseStride) * s, 0);
+              c.stroke();
+
+              // Horse Neck, Steel Chamfron & Head Plume
+              c.fillStyle = hit ? '#FFFFFF' : '#7D442A';
+              c.beginPath();
+              c.moveTo(9 * s, -15 * s);
+              c.lineTo(16.5 * s, -26 * s);
+              c.lineTo(22.5 * s, -21 * s);
+              c.lineTo(14.5 * s, -10 * s);
+              c.closePath();
+              c.fill();
+              // Chamfron armor plate
+              c.fillStyle = '#C9D3DF';
+              c.beginPath();
+              c.moveTo(15 * s, -24.5 * s);
+              c.lineTo(18 * s, -26.5 * s);
+              c.lineTo(22.8 * s, -21 * s);
+              c.lineTo(19 * s, -19.5 * s);
+              c.closePath();
+              c.fill();
+              c.fillStyle = '#D94136';
+              c.fillRect(15 * s, -29 * s, 2.5 * s, 3.5 * s);
+
+              // Armored Cataphract Rider + Cloak + Crested Helm
+              c.fillStyle = '#9E2A22';
+              c.beginPath();
+              c.moveTo(-4 * s, -29 * s);
+              c.lineTo(-12 * s, -17 * s);
+              c.lineTo(-4 * s, -17 * s);
               c.closePath();
               c.fill();
 
-              // Galloping Legs
-              const stride = a.state === 'move' ? Math.sin(time * 14 + a.seed) * 4 * s : 0;
-              c.strokeStyle = '#572D1A';
-              c.lineWidth = 2.8 * s;
-              c.beginPath();
-              c.moveTo(-9 * s, -8 * s);
-              c.lineTo(-11 * s - stride, 0);
-              c.moveTo(9 * s, -8 * s);
-              c.lineTo(11 * s + stride, 0);
-              c.stroke();
-
-              // Rider Torso & Plumed Helmet
               c.fillStyle = hit ? '#FFFFFF' : '#C6CEDB';
-              c.fillRect(-4 * s, -30 * s, 9 * s, 13 * s);
+              c.fillRect(-4 * s, -30.5 * s, 9.5 * s, 13 * s);
               c.fillStyle = '#E5A93C';
+              c.fillRect(-4 * s, -22 * s, 9.5 * s, 2.5 * s);
+              c.fillStyle = '#F7C868';
               c.beginPath();
-              c.arc(0.5 * s, -34 * s, 4.8 * s, 0, Math.PI * 2);
+              c.arc(0.8 * s, -34.5 * s, 5 * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#C6CEDB';
+              c.beginPath();
+              c.arc(0.8 * s, -35 * s, 4.6 * s, Math.PI, 0);
               c.fill();
               c.fillStyle = '#D94136';
-              c.fillRect(-2 * s, -41 * s, 5 * s, 3 * s);
+              c.fillRect(-2 * s, -42 * s, 5.5 * s, 3.2 * s);
 
               // Heavy Lance + Crimson Pennant
               c.save();
-              c.translate(3 * s, -23 * s);
-              c.rotate(-0.08 + atkSwing * 0.25);
+              c.translate((3 + atkSwing * 4.5) * s, -23 * s);
+              c.rotate(-0.06 + atkSwing * 0.22);
               c.strokeStyle = '#E5A93C';
-              c.lineWidth = 2.4 * s;
+              c.lineWidth = 2.5 * s;
               c.beginPath();
-              c.moveTo(-10 * s, 2 * s);
-              c.lineTo(24 * s, -3 * s);
+              c.moveTo(-11 * s, 2 * s);
+              c.lineTo(25 * s, -3 * s);
               c.stroke();
+              c.fillStyle = '#F2F6FA';
+              c.beginPath();
+              c.moveTo(23 * s, -4.6 * s);
+              c.lineTo(29 * s, -3.4 * s);
+              c.lineTo(23 * s, -1.2 * s);
+              c.closePath();
+              c.fill();
               c.fillStyle = '#D94136';
               c.beginPath();
-              c.moveTo(16 * s, -2 * s);
-              c.lineTo(9 * s, 2 * s);
-              c.lineTo(16 * s, 4 * s);
+              c.moveTo(17 * s, -2 * s);
+              c.lineTo(9 * s, 2.5 * s);
+              c.lineTo(17 * s, 4.2 * s);
               c.closePath();
               c.fill();
               c.restore();
             } else if (a.kind === 'magi') {
-              // Indigo & Gold Magi Robe
-              c.fillStyle = hit ? '#FFFFFF' : '#2D3A7A';
+              // Flowing Sage Mantle & Indigo Layered Robes
+              c.fillStyle = hit ? '#FFFFFF' : '#1E2759';
               c.beginPath();
-              c.moveTo(-7 * s, 0);
-              c.lineTo(-5 * s, -24 * s);
-              c.lineTo(5 * s, -24 * s);
-              c.lineTo(7 * s, 0);
+              c.moveTo(-5.5 * s, -23 * s);
+              c.lineTo(-9.5 * s, -1 * s);
+              c.lineTo(-2 * s, 0);
+              c.closePath();
+              c.fill();
+
+              c.fillStyle = hit ? '#FFFFFF' : '#2D3C82';
+              c.beginPath();
+              c.moveTo(-7.2 * s, 0);
+              c.lineTo(-5.2 * s, -24.5 * s);
+              c.lineTo(5.2 * s, -24.5 * s);
+              c.lineTo(7.4 * s, 0);
+              c.closePath();
+              c.fill();
+              // Sun-gold central stole & hem border
+              c.fillStyle = '#E5A93C';
+              c.fillRect(-2.1 * s, -24.5 * s, 4.2 * s, 24.5 * s);
+              c.fillRect(-7.2 * s, -2.5 * s, 14.4 * s, 2.5 * s);
+
+              // Head, Flowing Silver-White Beard & Ornate Turban Crown
+              c.fillStyle = '#F5ECD7';
+              c.beginPath();
+              c.arc(0.4 * s, -28 * s, 5 * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#DCE3ED';
+              c.beginPath();
+              c.moveTo(-1 * s, -26 * s);
+              c.lineTo(3.5 * s, -26 * s);
+              c.lineTo(1.5 * s, -19.5 * s);
               c.closePath();
               c.fill();
               c.fillStyle = '#E5A93C';
-              c.fillRect(-2 * s, -24 * s, 4 * s, 24 * s);
-
-              // Head, Beard & Turban Crown
-              c.fillStyle = '#F5ECD7';
               c.beginPath();
-              c.arc(0, -28 * s, 5 * s, 0, Math.PI * 2);
+              c.ellipse(0, -31.5 * s, 6.6 * s, 3.8 * s, 0, 0, Math.PI * 2);
               c.fill();
-              c.fillStyle = '#E5A93C';
+              c.fillStyle = '#22B8CF';
               c.beginPath();
-              c.ellipse(0, -31 * s, 6.2 * s, 3.6 * s, 0, 0, Math.PI * 2);
+              c.arc(1.2 * s, -32 * s, 1.7 * s, 0, Math.PI * 2);
               c.fill();
 
-              // Sun-Flame Staff
-              c.strokeStyle = '#D6A146';
-              c.lineWidth = 2.2 * s;
+              // Ornate Sun-Flame Staff & Multi-Ring Glowing Orb
+              const staffTipX = (9.5 + atkSwing * 3.5) * s;
+              c.strokeStyle = '#C9933B';
+              c.lineWidth = 2.3 * s;
               c.beginPath();
               c.moveTo(7 * s, 0);
-              c.lineTo((9 + atkSwing * 3) * s, -34 * s);
+              c.lineTo(staffTipX, -34 * s);
               c.stroke();
-              const pulse = 3.8 + Math.sin(time * 8 + a.seed) * 1.1;
+              c.strokeStyle = '#F7C868';
+              c.lineWidth = 1.5 * s;
+              c.beginPath();
+              c.arc(staffTipX, -36 * s, 5.2 * s, 0.2, Math.PI * 1.4);
+              c.stroke();
+
+              const pulse = 4.0 + Math.sin(time * 8 + a.seed) * 1.1;
+              c.fillStyle = 'rgba(255, 174, 51, 0.34)';
+              c.beginPath();
+              c.arc(staffTipX, -36 * s, (pulse + 2.6) * s, 0, Math.PI * 2);
+              c.fill();
               c.fillStyle = '#FFAE33';
               c.beginPath();
-              c.arc((9 + atkSwing * 3) * s, -36 * s, pulse * s, 0, Math.PI * 2);
+              c.arc(staffTipX, -36 * s, pulse * s, 0, Math.PI * 2);
               c.fill();
-              c.fillStyle = '#FFF3C4';
+              c.fillStyle = '#FFF6D6';
               c.beginPath();
-              c.arc((9 + atkSwing * 3) * s, -36 * s, (pulse * 0.5) * s, 0, Math.PI * 2);
+              c.arc(staffTipX, -36 * s, (pulse * 0.48) * s, 0, Math.PI * 2);
               c.fill();
             }
           } else {
@@ -3910,178 +4272,383 @@
             if (a.isBoss) {
               const pCol = hit ? '#FFFFFF' : a.bossPrimary;
               const aCol = a.bossAccent;
-              // Aura ring
-              c.fillStyle = 'rgba(217, 65, 54, 0.18)';
+              const isAkvan = a.kind === 'akvan_div';
+              const isArzhang = a.kind === 'arzhang_div';
+
+              // Menacing Aura Ring
+              c.fillStyle = isAkvan ? 'rgba(34, 184, 207, 0.18)' : 'rgba(217, 65, 54, 0.19)';
               c.beginPath();
-              c.ellipse(0, -18 * s, 16 * s, 22 * s, 0, 0, Math.PI * 2);
+              c.ellipse(0, -20 * s, 17 * s, 23 * s, 0, 0, Math.PI * 2);
               c.fill();
 
-              // Massive Torso
+              // Tattered War Mantle / Back Spikes
+              if (isAkvan) {
+                c.fillStyle = aCol;
+                c.beginPath();
+                c.moveTo(-7 * s, -28 * s);
+                c.lineTo(-14 * s, -33 * s);
+                c.lineTo(-9 * s, -22 * s);
+                c.lineTo(-15 * s, -20 * s);
+                c.lineTo(-9 * s, -14 * s);
+                c.closePath();
+                c.fill();
+              } else {
+                c.fillStyle = '#2A181C';
+                c.beginPath();
+                c.moveTo(-6 * s, -28 * s);
+                c.lineTo(-15 * s, -5 * s);
+                c.lineTo(-5 * s, -6 * s);
+                c.closePath();
+                c.fill();
+              }
+
+              // Striding Colossal Legs
               c.fillStyle = pCol;
-              c.fillRect(-10 * s, -28 * s, 20 * s, 24 * s);
+              c.fillRect((-8 - stride * 2.5) * s, -8 * s, 5.4 * s, 8 * s);
+              c.fillRect((2.8 + stride * 2.5) * s, -8 * s, 5.4 * s, 8 * s);
+
+              // Broad Muscled / Armored Torso + Shading
+              c.fillStyle = pCol;
+              c.beginPath();
+              c.moveTo(-10 * s, -7 * s);
+              c.lineTo(-12.5 * s, -29 * s);
+              c.lineTo(12.5 * s, -29 * s);
+              c.lineTo(10 * s, -7 * s);
+              c.closePath();
+              c.fill();
+              // Rim shadow & war-belt
+              c.fillStyle = 'rgba(0, 0, 0, 0.22)';
+              c.fillRect(-11 * s, -29 * s, 5 * s, 21 * s);
               c.fillStyle = aCol;
-              c.fillRect(-10 * s, -14 * s, 20 * s, 4 * s);
-
-              // Legs
-              c.fillStyle = pCol;
-              c.fillRect(-8 * s, -6 * s, 5 * s, 6 * s);
-              c.fillRect(3 * s, -6 * s, 5 * s, 6 * s);
-
-              // Horned Demon Head
-              c.fillStyle = pCol;
+              c.fillRect(-10.5 * s, -15 * s, 21 * s, 4.2 * s);
+              // Spiked shoulder pauldrons
+              c.fillStyle = aCol;
               c.beginPath();
-              c.arc(0, -33 * s, 7.5 * s, 0, Math.PI * 2);
+              c.arc(-10.5 * s, -27 * s, 4.4 * s, 0, Math.PI * 2);
+              c.arc(10.5 * s, -27 * s, 4.4 * s, 0, Math.PI * 2);
               c.fill();
 
-              // Giant Curved Horns
-              c.strokeStyle = aCol;
-              c.lineWidth = 3 * s;
+              // Horned Demon Head + Tusks + Glowing Eyes
+              c.fillStyle = pCol;
               c.beginPath();
-              c.moveTo(-4 * s, -38 * s);
-              c.quadraticCurveTo(-11 * s, -47 * s, -3 * s, -50 * s);
-              c.moveTo(4 * s, -38 * s);
-              c.quadraticCurveTo(11 * s, -47 * s, 3 * s, -50 * s);
+              c.arc(0, -34 * s, 7.6 * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#FFF3C4';
+              c.beginPath();
+              c.moveTo(2.5 * s, -30 * s);
+              c.lineTo(5 * s, -33.5 * s);
+              c.lineTo(5.8 * s, -29.5 * s);
+              c.closePath();
+              c.fill();
+
+              // Giant Curved Horns (triple-horned crown on Akvan)
+              c.strokeStyle = aCol;
+              c.lineWidth = 3.2 * s;
+              c.beginPath();
+              c.moveTo(-4 * s, -39 * s);
+              c.quadraticCurveTo(-12 * s, -48 * s, -3 * s, -52 * s);
+              c.moveTo(4 * s, -39 * s);
+              c.quadraticCurveTo(12 * s, -48 * s, 3 * s, -52 * s);
+              if (isAkvan) {
+                c.moveTo(0, -40 * s);
+                c.lineTo(0, -51 * s);
+              }
               c.stroke();
 
-              // Glowing Eyes
-              c.fillStyle = '#FF4D4D';
-              c.fillRect(1 * s, -35 * s, 3.2 * s, 2 * s);
+              c.fillStyle = isAkvan ? '#5EEAD4' : '#FF4D4D';
+              c.fillRect(1.2 * s, -36 * s, 3.6 * s, 2.2 * s);
 
-              // Colossal Mace / Battle Axe
+              // Distinct Boss Weapons (Stone Maul / Twin Battle-Axe / Abyssal Halberd)
               c.save();
-              c.translate(7 * s, -22 * s);
+              c.translate(8 * s, -22 * s);
               c.rotate(-0.45 + atkSwing * 1.55);
               c.strokeStyle = '#382B26';
               c.lineWidth = 3.2 * s;
               c.beginPath();
-              c.moveTo(0, 2 * s);
-              c.lineTo(14 * s, -18 * s);
+              c.moveTo(0, 3 * s);
+              c.lineTo(15 * s, -20 * s);
               c.stroke();
-              c.fillStyle = aCol;
-              c.beginPath();
-              c.arc(14 * s, -19 * s, 6 * s, 0, Math.PI * 2);
-              c.fill();
+              if (isArzhang) {
+                // Twin-headed brass battle-axe
+                c.fillStyle = aCol;
+                c.beginPath();
+                c.moveTo(10 * s, -15 * s);
+                c.lineTo(20 * s, -24 * s);
+                c.lineTo(21 * s, -14 * s);
+                c.closePath();
+                c.fill();
+              } else if (isAkvan) {
+                // Storm-crystal halberd
+                c.fillStyle = aCol;
+                c.beginPath();
+                c.moveTo(14 * s, -27 * s);
+                c.lineTo(19 * s, -18 * s);
+                c.lineTo(11 * s, -17 * s);
+                c.closePath();
+                c.fill();
+              } else {
+                // Sepid Div colossal spiked war-maul
+                c.fillStyle = '#4A4E59';
+                c.beginPath();
+                c.arc(15 * s, -20 * s, 6.5 * s, 0, Math.PI * 2);
+                c.fill();
+                c.fillStyle = aCol;
+                c.beginPath();
+                c.arc(15 * s, -20 * s, 2.8 * s, 0, Math.PI * 2);
+                c.fill();
+              }
               c.restore();
             } else if (a.kind === 'div') {
-              // Standard Horned Div
+              // Striding clawed legs
+              c.strokeStyle = '#382636';
+              c.lineWidth = 3 * s;
+              c.lineCap = 'round';
+              c.beginPath();
+              c.moveTo(-2.5 * s, -7 * s);
+              c.lineTo((-3 - stride * 3.2) * s, 0);
+              c.moveTo(2.5 * s, -7 * s);
+              c.lineTo((3 + stride * 3.2) * s, 0);
+              c.stroke();
+
+              // Hunched Muscled Torso + Jagged Pauldron
               c.fillStyle = hit ? '#FFFFFF' : '#4A3447';
-              c.fillRect(-6 * s, -22 * s, 12 * s, 18 * s);
+              c.beginPath();
+              c.moveTo(-6 * s, -7 * s);
+              c.lineTo(-7 * s, -22.5 * s);
+              c.lineTo(6.5 * s, -22.5 * s);
+              c.lineTo(5.5 * s, -7 * s);
+              c.closePath();
+              c.fill();
+              c.fillStyle = hit ? '#FFFFFF' : '#634357';
+              c.fillRect(-3 * s, -22 * s, 6 * s, 9 * s);
+              c.fillStyle = '#2B1F2A';
+              c.fillRect(-6 * s, -11 * s, 12 * s, 3 * s);
+
+              // Horned Head + Fangs + Red Eye
               c.fillStyle = hit ? '#FFFFFF' : '#634357';
               c.beginPath();
-              c.arc(0, -26 * s, 5.2 * s, 0, Math.PI * 2);
+              c.arc(0.8 * s, -26 * s, 5.2 * s, 0, Math.PI * 2);
               c.fill();
-              // Horns & Red Eye
               c.strokeStyle = '#D94136';
-              c.lineWidth = 2 * s;
+              c.lineWidth = 2.1 * s;
               c.beginPath();
-              c.moveTo(-3 * s, -30 * s);
-              c.lineTo(-6 * s, -36 * s);
+              c.moveTo(-2.5 * s, -30 * s);
+              c.quadraticCurveTo(-6 * s, -34 * s, -4.5 * s, -37 * s);
               c.moveTo(3 * s, -30 * s);
-              c.lineTo(6 * s, -36 * s);
+              c.quadraticCurveTo(6.5 * s, -34 * s, 5 * s, -37 * s);
               c.stroke();
               c.fillStyle = '#FF5252';
-              c.fillRect(1.5 * s, -27 * s, 2.2 * s, 1.8 * s);
-              // Cleaver Club
+              c.fillRect(2 * s, -27.2 * s, 2.4 * s, 1.8 * s);
+
+              // Notched Iron Cleaver
               c.save();
-              c.translate(4 * s, -17 * s);
-              c.rotate(-0.4 + atkSwing * 1.35);
+              c.translate(4.5 * s, -17 * s);
+              c.rotate(-0.4 + atkSwing * 1.45);
               c.fillStyle = '#9BA3B0';
-              c.fillRect(0, -13 * s, 3.5 * s, 13 * s);
+              c.beginPath();
+              c.moveTo(0, 0);
+              c.lineTo(0, -14 * s);
+              c.lineTo(5 * s, -12 * s);
+              c.lineTo(3.2 * s, 0);
+              c.closePath();
+              c.fill();
               c.restore();
             } else if (a.kind === 'kaman_div') {
-              // Kaman Div (Dark Archer)
+              // Dark Archer Legs
+              c.strokeStyle = '#241B36';
+              c.lineWidth = 2.5 * s;
+              c.beginPath();
+              c.moveTo(-2 * s, -7 * s);
+              c.lineTo((-2.5 - stride * 3) * s, 0);
+              c.moveTo(2 * s, -7 * s);
+              c.lineTo((2.5 + stride * 3) * s, 0);
+              c.stroke();
+
+              // Bone Quiver on Back
+              c.fillStyle = '#4B3A5C';
+              c.fillRect(-6.5 * s, -23 * s, 3.5 * s, 11 * s);
+
+              // Shadow-Violet Body
               c.fillStyle = hit ? '#FFFFFF' : '#352A4A';
-              c.fillRect(-5 * s, -22 * s, 10 * s, 18 * s);
+              c.fillRect(-5 * s, -22 * s, 10 * s, 15 * s);
+              c.fillStyle = '#7C3AED';
+              c.fillRect(-5 * s, -12 * s, 10 * s, 2.2 * s);
+
               c.fillStyle = hit ? '#FFFFFF' : '#4F3B6B';
               c.beginPath();
               c.arc(0, -26 * s, 4.8 * s, 0, Math.PI * 2);
               c.fill();
               c.strokeStyle = '#A78BFA';
-              c.lineWidth = 1.6 * s;
+              c.lineWidth = 1.8 * s;
               c.beginPath();
               c.moveTo(-2 * s, -30 * s);
               c.lineTo(-5 * s, -35 * s);
               c.moveTo(2 * s, -30 * s);
               c.lineTo(5 * s, -35 * s);
               c.stroke();
-              // Bone Bow
+              c.fillStyle = '#C084FC';
+              c.fillRect(1.5 * s, -27 * s, 2.2 * s, 1.6 * s);
+
+              // Horned Bone Bow + String
               c.strokeStyle = '#D6C7B2';
-              c.lineWidth = 2 * s;
+              c.lineWidth = 2.1 * s;
               c.beginPath();
-              c.arc(5 * s, -17 * s, 8.5 * s, -Math.PI * 0.45, Math.PI * 0.45);
+              c.arc(5 * s, -17 * s, 8.8 * s, -Math.PI * 0.45, Math.PI * 0.45);
+              c.stroke();
+              c.strokeStyle = '#A78BFA';
+              c.lineWidth = 0.9 * s;
+              c.beginPath();
+              c.moveTo(6.2 * s, -25.2 * s);
+              c.lineTo((4.5 - atkSwing * 4) * s, -17 * s);
+              c.lineTo(6.2 * s, -8.8 * s);
               c.stroke();
             } else if (a.kind === 'divsalar') {
-              // Dark War-Beast Mount + Armored Div Rider
+              const beastStride = isMoving ? Math.sin(time * 13 + a.seed) * 4 * s : 0;
+
+              // Beast Back Legs
+              c.strokeStyle = '#18111C';
+              c.lineWidth = 2.8 * s;
+              c.beginPath();
+              c.moveTo(-8 * s, -9 * s);
+              c.lineTo((-10 + beastStride * 0.8) * s, 0);
+              c.moveTo(8 * s, -9 * s);
+              c.lineTo((10 - beastStride * 0.8) * s, 0);
+              c.stroke();
+
+              // Dark Armored War-Beast Body
               c.fillStyle = hit ? '#FFFFFF' : '#241B29';
               c.beginPath();
-              c.ellipse(0, -13 * s, 15 * s, 7.5 * s, 0, 0, Math.PI * 2);
+              c.ellipse(0, -13.5 * s, 15.5 * s, 7.6 * s, 0, 0, Math.PI * 2);
               c.fill();
-              c.fillStyle = '#B8332A';
-              c.fillRect(-9 * s, -16 * s, 18 * s, 5 * s);
-              // Beast Horned Head
+              // Crimson iron barding
+              c.fillStyle = '#99261E';
+              c.fillRect(-10 * s, -17.5 * s, 20 * s, 7.5 * s);
+              c.strokeStyle = '#FF6B5B';
+              c.lineWidth = 1.3 * s;
+              c.strokeRect(-10 * s, -17.5 * s, 20 * s, 7.5 * s);
+
+              // Beast Front Legs
+              c.strokeStyle = '#332438';
+              c.lineWidth = 3 * s;
+              c.beginPath();
+              c.moveTo(-10 * s, -8 * s);
+              c.lineTo((-12 - beastStride) * s, 0);
+              c.moveTo(10 * s, -8 * s);
+              c.lineTo((12 + beastStride) * s, 0);
+              c.stroke();
+
+              // Horned Beast Skull & Glowing Eye
               c.fillStyle = hit ? '#FFFFFF' : '#241B29';
               c.beginPath();
               c.moveTo(9 * s, -14 * s);
-              c.lineTo(18 * s, -23 * s);
-              c.lineTo(22 * s, -18 * s);
+              c.lineTo(18 * s, -24 * s);
+              c.lineTo(23 * s, -18 * s);
               c.lineTo(14 * s, -10 * s);
               c.closePath();
               c.fill();
-              c.fillStyle = '#FF4D4D';
-              c.fillRect(15 * s, -20 * s, 2.2 * s, 1.8 * s);
-
-              // Rider
-              c.fillStyle = hit ? '#FFFFFF' : '#4A2B36';
-              c.fillRect(-4 * s, -30 * s, 9 * s, 13 * s);
+              c.strokeStyle = '#D94136';
+              c.lineWidth = 1.8 * s;
               c.beginPath();
-              c.arc(0, -34 * s, 4.8 * s, 0, Math.PI * 2);
+              c.moveTo(16 * s, -23 * s);
+              c.lineTo(21 * s, -28 * s);
+              c.stroke();
+              c.fillStyle = '#FF4D4D';
+              c.fillRect(16 * s, -20.5 * s, 2.4 * s, 1.8 * s);
+
+              // Armored Div Chieftain Rider
+              c.fillStyle = hit ? '#FFFFFF' : '#4A2B36';
+              c.fillRect(-4.5 * s, -30.5 * s, 9.5 * s, 13 * s);
+              c.fillStyle = '#9BA3B0';
+              c.fillRect(-4.5 * s, -30.5 * s, 9.5 * s, 4 * s);
+              c.beginPath();
+              c.arc(0, -34.5 * s, 5 * s, 0, Math.PI * 2);
               c.fill();
               c.strokeStyle = '#FF6B5B';
-              c.lineWidth = 2.2 * s;
+              c.lineWidth = 1.8 * s;
+              c.beginPath();
+              c.moveTo(-2.5 * s, -38 * s);
+              c.lineTo(-5 * s, -43 * s);
+              c.moveTo(2.5 * s, -38 * s);
+              c.lineTo(5 * s, -43 * s);
+              c.stroke();
+              // Serrated Heavy Lance
+              c.strokeStyle = '#FF6B5B';
+              c.lineWidth = 2.4 * s;
               c.beginPath();
               c.moveTo(-8 * s, -20 * s);
-              c.lineTo((21 + atkSwing * 4) * s, -24 * s);
+              c.lineTo((23 + atkSwing * 4.5) * s, -24 * s);
               c.stroke();
             } else if (a.kind === 'malkus') {
-              // Malkus (Dark Wizard)
-              c.fillStyle = hit ? '#FFFFFF' : '#23173B';
+              // Tattered Dark Sorcerer Cloak & Robes
+              c.fillStyle = hit ? '#FFFFFF' : '#180E2B';
               c.beginPath();
-              c.moveTo(-7 * s, 0);
-              c.lineTo(-5 * s, -25 * s);
-              c.lineTo(5 * s, -25 * s);
-              c.lineTo(7 * s, 0);
+              c.moveTo(-6 * s, -24 * s);
+              c.lineTo(-10 * s, -2 * s);
+              c.lineTo(-3 * s, 0);
+              c.closePath();
+              c.fill();
+
+              c.fillStyle = hit ? '#FFFFFF' : '#261842';
+              c.beginPath();
+              c.moveTo(-7.2 * s, 0);
+              c.lineTo(-5.2 * s, -25.5 * s);
+              c.lineTo(5.2 * s, -25.5 * s);
+              c.lineTo(7.4 * s, 0);
               c.closePath();
               c.fill();
               c.fillStyle = '#7C3AED';
-              c.fillRect(-2 * s, -25 * s, 4 * s, 25 * s);
+              c.fillRect(-2 * s, -25.5 * s, 4 * s, 25.5 * s);
+              // Jagged shoulder mantle
               c.fillStyle = '#3B2663';
               c.beginPath();
-              c.arc(0, -29 * s, 5 * s, 0, Math.PI * 2);
+              c.moveTo(-8 * s, -24 * s);
+              c.lineTo(0, -27 * s);
+              c.lineTo(8 * s, -24 * s);
+              c.lineTo(5 * s, -19 * s);
+              c.lineTo(-5 * s, -19 * s);
+              c.closePath();
+              c.fill();
+
+              // Horned Shadowy Hood & Glowing Eyes
+              c.fillStyle = '#2B1B4A';
+              c.beginPath();
+              c.arc(0, -29.5 * s, 5.4 * s, 0, Math.PI * 2);
               c.fill();
               c.fillStyle = '#C084FC';
-              c.fillRect(1.5 * s, -30 * s, 2.5 * s, 2 * s);
-              // Cursed Staff
+              c.fillRect(1.4 * s, -30.5 * s, 2.6 * s, 2 * s);
+
+              // Gnarled Cursed Staff + Void Orb
+              const orbX = (9 + atkSwing * 3) * s;
               c.strokeStyle = '#4B3A5E';
-              c.lineWidth = 2 * s;
+              c.lineWidth = 2.2 * s;
               c.beginPath();
               c.moveTo(7 * s, 0);
-              c.lineTo(9 * s, -34 * s);
+              c.lineTo(orbX, -34 * s);
               c.stroke();
+              const darkPulse = 3.7 + Math.sin(time * 9 + a.seed) * 1.0;
+              c.fillStyle = 'rgba(168, 85, 247, 0.32)';
+              c.beginPath();
+              c.arc(orbX, -36 * s, (darkPulse + 2.4) * s, 0, Math.PI * 2);
+              c.fill();
               c.fillStyle = '#A855F7';
               c.beginPath();
-              c.arc(9 * s, -36 * s, (3.5 + Math.sin(time * 9) * 0.9) * s, 0, Math.PI * 2);
+              c.arc(orbX, -36 * s, darkPulse * s, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#F3E8FF';
+              c.beginPath();
+              c.arc(orbX, -36 * s, (darkPulse * 0.45) * s, 0, Math.PI * 2);
               c.fill();
             }
           }
 
           c.restore();
 
-          // Overhead Micro HP Bar (only shown if damaged or Boss)
+          // Overhead Micro HP Bar (only shown if damaged & non-boss)
           if (a.hp < a.maxHp && !a.isBoss) {
             const bw = 24 * s;
             const bh = 3.2 * s;
             const bx = x - bw * 0.5;
-            const by = y - bob - (a.kind === 'aswaran' || a.kind === 'divsalar' ? 46 : 41) * s;
+            const by = y - bob - (isMounted ? 47 : 42) * s;
             c.fillStyle = 'rgba(0, 0, 0, 0.65)';
             c.fillRect(bx, by, bw, bh);
             c.fillStyle = a.side === 'ally' ? '#2ECC71' : '#D94136';
@@ -4089,8 +4656,15 @@
           }
         },
 
-        drawProjectile(c, p, x, y, globalScale) {
+        drawProjectile(c, p, x, y, groundY, globalScale) {
           const s = globalScale;
+          // Grounded elliptical shadow beneath projectile arc
+          const heightScale = Math.max(0.45, 1 - p.arcHeight / 150);
+          c.fillStyle = `rgba(5, 8, 16, ${0.32 * heightScale})`;
+          c.beginPath();
+          c.ellipse(x, groundY + 1.5 * s, (p.kind === 'arrow' ? 6.5 : 7.5) * s * heightScale, 2.3 * s * heightScale, 0, 0, Math.PI * 2);
+          c.fill();
+
           c.save();
           c.translate(x, y);
           if (p.kind === 'arrow') {
@@ -4101,24 +4675,34 @@
             c.moveTo(-8 * s, 0);
             c.lineTo(7 * s, 0);
             c.stroke();
+            // Fletching feathers
+            c.strokeStyle = p.side === 'ally' ? '#14919B' : '#EF4444';
+            c.lineWidth = 1.3 * s;
+            c.beginPath();
+            c.moveTo(-8 * s, 0);
+            c.lineTo(-10.5 * s, -2 * s);
+            c.moveTo(-8 * s, 0);
+            c.lineTo(-10.5 * s, 2 * s);
+            c.stroke();
+            // Arrowhead
             c.fillStyle = p.side === 'ally' ? '#FFF3C4' : '#EF4444';
             c.beginPath();
-            c.moveTo(9 * s, 0);
+            c.moveTo(9.5 * s, 0);
             c.lineTo(4 * s, -2.5 * s);
             c.lineTo(4 * s, 2.5 * s);
             c.closePath();
             c.fill();
           } else {
             // Arcane / Dark Orb
-            const outer = p.side === 'ally' ? 'rgba(247, 168, 59, 0.4)' : 'rgba(168, 85, 247, 0.45)';
+            const outer = p.side === 'ally' ? 'rgba(247, 168, 59, 0.42)' : 'rgba(168, 85, 247, 0.45)';
             const inner = p.side === 'ally' ? '#FFE58F' : '#D8B4FE';
             c.fillStyle = outer;
             c.beginPath();
-            c.arc(0, 0, 7.5 * s, 0, Math.PI * 2);
+            c.arc(0, 0, 8 * s, 0, Math.PI * 2);
             c.fill();
             c.fillStyle = inner;
             c.beginPath();
-            c.arc(0, 0, 3.8 * s, 0, Math.PI * 2);
+            c.arc(0, 0, 4 * s, 0, Math.PI * 2);
             c.fill();
           }
           c.restore();
@@ -4126,54 +4710,96 @@
 
         drawSimurgh(c, sim, globalScale, time) {
           const sx = this.wx(sim.x);
-          const sy = this.groundY - 95 * globalScale + Math.sin(time * 8) * 10 * globalScale;
-          const s = globalScale * 1.45;
-          const flap = Math.sin(time * 16) * 16 * s;
+          const hoverBob = Math.sin(time * 8) * 10 * globalScale;
+          const sy = this.groundY - 96 * globalScale + hoverBob;
+          const s = globalScale * 1.48;
+          const flap = Math.sin(time * 16) * 18 * s;
+
+          // Grounded swooping shadow on the road below Simurgh
+          const shadowScale = 1 - hoverBob * 0.008;
+          c.fillStyle = 'rgba(5, 8, 16, 0.28)';
+          c.beginPath();
+          c.ellipse(sx, this.groundY + 7 * globalScale, 28 * globalScale * shadowScale, 7.5 * globalScale * shadowScale, 0, 0, Math.PI * 2);
+          c.fill();
 
           c.save();
           c.translate(sx, sy);
 
           // Radiant aura
-          const grad = c.createRadialGradient(0, 0, 4 * s, 0, 0, 44 * s);
-          grad.addColorStop(0, 'rgba(247, 200, 104, 0.48)');
-          grad.addColorStop(0.55, 'rgba(34, 184, 207, 0.2)');
+          const grad = c.createRadialGradient(0, 0, 4 * s, 0, 0, 48 * s);
+          grad.addColorStop(0, 'rgba(247, 200, 104, 0.5)');
+          grad.addColorStop(0.55, 'rgba(34, 184, 207, 0.22)');
           grad.addColorStop(1, 'rgba(34, 184, 207, 0)');
           c.fillStyle = grad;
           c.beginPath();
-          c.arc(0, 0, 44 * s, 0, Math.PI * 2);
+          c.arc(0, 0, 48 * s, 0, Math.PI * 2);
           c.fill();
 
-          // Sweeping Tail Plumes
-          c.strokeStyle = '#22B8CF';
+          // Sweeping Iridescent Peacock Tail Plumes
+          c.strokeStyle = '#1CA3B0';
           c.lineWidth = 3 * s;
           c.beginPath();
-          c.moveTo(-8 * s, 2 * s);
-          c.quadraticCurveTo(-28 * s, 8 * s + flap * 0.2, -46 * s, -4 * s);
-          c.moveTo(-8 * s, 4 * s);
-          c.quadraticCurveTo(-26 * s, 14 * s - flap * 0.2, -42 * s, 11 * s);
+          c.moveTo(-8 * s, 1 * s);
+          c.quadraticCurveTo(-28 * s, 6 * s + flap * 0.2, -48 * s, -6 * s);
+          c.moveTo(-8 * s, 3 * s);
+          c.quadraticCurveTo(-28 * s, 12 * s - flap * 0.15, -45 * s, 6 * s);
+          c.moveTo(-8 * s, 5 * s);
+          c.quadraticCurveTo(-25 * s, 18 * s - flap * 0.25, -40 * s, 15 * s);
           c.stroke();
-
-          // Wings
-          c.fillStyle = '#E5A93C';
+          // Gold tail-eye medallions
+          c.fillStyle = '#F7C868';
           c.beginPath();
-          c.moveTo(-4 * s, 0);
-          c.quadraticCurveTo(-10 * s, -28 * s + flap, 10 * s, -12 * s + flap * 0.6);
-          c.lineTo(6 * s, 2 * s);
+          c.arc(-48 * s, -6 * s, 2.6 * s, 0, Math.PI * 2);
+          c.arc(-45 * s, 6 * s, 2.6 * s, 0, Math.PI * 2);
+          c.arc(-40 * s, 15 * s, 2.4 * s, 0, Math.PI * 2);
+          c.fill();
+
+          // Back Sweeping Wing (darker copper-crimson)
+          c.fillStyle = '#C96A24';
+          c.beginPath();
+          c.moveTo(-3 * s, -1 * s);
+          c.quadraticCurveTo(-15 * s, -30 * s + flap * 0.85, 8 * s, -15 * s + flap * 0.5);
+          c.lineTo(6 * s, 1 * s);
           c.closePath();
           c.fill();
 
-          // Body & Head Crest
+          // Primary Golden Sweeping Wing + Turquoise Feather Tips
+          c.fillStyle = '#E5A93C';
+          c.beginPath();
+          c.moveTo(-5 * s, 0);
+          c.quadraticCurveTo(-12 * s, -26 * s + flap, 12 * s, -11 * s + flap * 0.65);
+          c.lineTo(7 * s, 3 * s);
+          c.closePath();
+          c.fill();
+          c.fillStyle = '#22B8CF';
+          c.beginPath();
+          c.moveTo(-12 * s, -16 * s + flap * 0.72);
+          c.lineTo(-20 * s, -20 * s + flap * 0.88);
+          c.lineTo(-8 * s, -9 * s + flap * 0.45);
+          c.closePath();
+          c.fill();
+
+          // Body, Arched Neck & Regal Crown Crest
           c.fillStyle = '#F7C868';
           c.beginPath();
-          c.ellipse(2 * s, 0, 14 * s, 6.5 * s, -0.1, 0, Math.PI * 2);
+          c.ellipse(2 * s, 0, 14.5 * s, 6.5 * s, -0.08, 0, Math.PI * 2);
           c.fill();
           c.fillStyle = '#FFF3C4';
           c.beginPath();
-          c.moveTo(13 * s, -2 * s);
-          c.lineTo(24 * s, -6 * s);
-          c.lineTo(16 * s, 2 * s);
+          c.moveTo(12 * s, -2 * s);
+          c.quadraticCurveTo(18 * s, -8 * s, 25 * s, -5.5 * s);
+          c.lineTo(17 * s, 2.5 * s);
           c.closePath();
           c.fill();
+          // Crest plumes
+          c.strokeStyle = '#D94136';
+          c.lineWidth = 1.6 * s;
+          c.beginPath();
+          c.moveTo(16 * s, -5 * s);
+          c.lineTo(10 * s, -10 * s);
+          c.moveTo(17.5 * s, -5.5 * s);
+          c.lineTo(13 * s, -11 * s);
+          c.stroke();
 
           c.restore();
         },
@@ -4227,9 +4853,18 @@
           c.restore();
         },
 
-        drawCoin(c, coin, x, y, globalScale, time) {
+        drawCoin(c, coin, x, y, groundY, globalScale) {
           const s = globalScale;
-          const pulse = 1 + Math.sin(time * 7 + coin.seed) * 0.08;
+          const pulse = 1 + Math.sin(ENGINE.elapsed * 7 + coin.seed) * 0.08;
+
+          if (!coin.magnet) {
+            const shScale = Math.max(0.45, 1 - coin.yLift / 110);
+            c.fillStyle = `rgba(5, 8, 16, ${0.34 * shScale})`;
+            c.beginPath();
+            c.ellipse(x, groundY + 2 * s, 6 * s * shScale, 2.2 * s * shScale, 0, 0, Math.PI * 2);
+            c.fill();
+          }
+
           c.save();
           c.translate(x, y);
           c.scale(pulse, pulse);
