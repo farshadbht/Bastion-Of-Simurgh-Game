@@ -6,14 +6,22 @@
   <meta name="theme-color" content="#0B1528" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Simurgh" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Bastion of Simurgh: Shahnameh Defense</title>
   <meta name="description" content="A Shahnameh-inspired Persian mythology 2D incremental auto-battler castle-defense game optimized for mobile and desktop." />
   <meta property="og:title" content="Bastion of Simurgh: Shahnameh Defense" />
   <meta property="og:description" content="A Shahnameh-inspired Persian mythology 2D incremental auto-battler castle-defense game optimized for mobile and desktop." />
   <meta property="og:type" content="website" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" /></noscript>
 
   <style>
     :root {
@@ -32,19 +40,20 @@
       --ivory: #F5ECD7;
       --muted: #A9B6CC;
       --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Plus Jakarta Sans', Roboto, 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --radius-md: 12px;
       --radius-lg: 16px;
     }
 
     html[lang="fa"] {
-      --font-display: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
-      --font-body: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+      --font-display: 'Vazirmatn', 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Droid Arabic Naskh', Tahoma, Roboto, system-ui, -apple-system, sans-serif;
+      --font-body: 'Vazirmatn', 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Droid Arabic Naskh', Tahoma, Roboto, system-ui, -apple-system, sans-serif;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
     }
 
     html, body {
@@ -58,19 +67,28 @@
       font-family: var(--font-body);
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
       overscroll-behavior: none;
+      overscroll-behavior-y: none;
       touch-action: manipulation;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
     }
 
     #app {
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: 100vh;
+      height: 100%;
       height: 100dvh;
       overflow: hidden;
       position: relative;
       background: var(--bg-deep);
+      overscroll-behavior: none;
+      touch-action: manipulation;
     }
 
     .tabular {
@@ -299,6 +317,8 @@
       overflow: hidden;
       background: #0B1528;
       direction: ltr;
+      touch-action: none;
+      overscroll-behavior: none;
     }
 
     #battle-canvas {
@@ -306,6 +326,9 @@
       width: 100%;
       height: 100%;
       touch-action: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
       direction: ltr;
     }
 
@@ -957,6 +980,7 @@
       padding: 14px 16px max(16px, env(safe-area-inset-bottom));
       overflow-y: auto;
       overscroll-behavior: contain;
+      touch-action: pan-y;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1269,6 +1293,7 @@
       max-height: 92dvh;
       overflow-y: auto;
       overscroll-behavior: contain;
+      touch-action: pan-y;
       background: linear-gradient(180deg, #162442 0%, #0E182D 100%);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
@@ -1444,6 +1469,7 @@
       max-height: 88dvh;
       overflow-y: auto;
       overscroll-behavior: contain;
+      touch-action: pan-y;
       background: linear-gradient(180deg, rgba(22, 36, 66, 0.96) 0%, rgba(12, 22, 42, 0.98) 100%);
       border: 1px solid var(--border-gold);
       border-radius: 20px;
@@ -2916,6 +2942,8 @@
         customError: false,
         pendingCustomPlay: false,
 
+        primeSilentUnlock: false,
+
         ensureContext() {
           if (!this.ctx) {
             const AC = window.AudioContext || window.webkitAudioContext;
@@ -2928,8 +2956,27 @@
               } catch (_) {}
             }
           }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
+          if (this.ctx && (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted')) {
+            try {
+              const p = this.ctx.resume();
+              if (p && typeof p.then === 'function') {
+                p.then(() => {
+                  if (this.unlocked && this.musicEnabled) {
+                    this.syncMusicPlayback();
+                  }
+                }).catch(() => {});
+              }
+            } catch (_) {}
+          }
+          if (this.ctx && !this.primeSilentUnlock) {
+            this.primeSilentUnlock = true;
+            try {
+              const buf = this.ctx.createBuffer(1, 1, 22050);
+              const src = this.ctx.createBufferSource();
+              src.buffer = buf;
+              src.connect(this.ctx.destination);
+              src.start(0);
+            } catch (_) {}
           }
         },
 
@@ -3116,8 +3163,10 @@
               try { this.customAudio.pause(); } catch (_) {}
             }
           } else if (this.unlocked) {
-            if (this.ctx && this.ctx.state === 'suspended' && (this.musicEnabled || this.sfxEnabled)) {
-              this.ctx.resume().catch(() => {});
+            if (this.ctx && (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') && (this.musicEnabled || this.sfxEnabled)) {
+              try {
+                this.ctx.resume().then(() => this.syncMusicPlayback()).catch(() => {});
+              } catch (_) {}
             }
             this.syncMusicPlayback();
           }
@@ -3205,11 +3254,47 @@
       };
 
       /* =====================================================================
-         4. PERSISTENT STORAGE (localStorage + restricted-storage memory fallback)
+         4. PERSISTENT STORAGE (Safe try/catch wrapper + WebView memory fallback)
          ===================================================================== */
       const STORAGE_KEY = 'simurgh_bastion_save_v1';
+      const SAFE_STORAGE = {
+        memoryStore: Object.create(null),
+        getItem(key) {
+          try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+              const val = window.localStorage.getItem(key);
+              if (val !== null) {
+                this.memoryStore[key] = val;
+                return val;
+              }
+            }
+          } catch (_) {}
+          return Object.prototype.hasOwnProperty.call(this.memoryStore, key) ? this.memoryStore[key] : null;
+        },
+        setItem(key, value) {
+          const strVal = String(value);
+          this.memoryStore[key] = strVal;
+          try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+              window.localStorage.setItem(key, strVal);
+              return true;
+            }
+          } catch (_) {}
+          return false;
+        },
+        removeItem(key) {
+          delete this.memoryStore[key];
+          try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+              window.localStorage.removeItem(key);
+              return true;
+            }
+          } catch (_) {}
+          return false;
+        }
+      };
+
       const STORAGE = {
-        memoryFallback: null,
         createDefault() {
           return {
             lang: 'en',
@@ -3231,15 +3316,10 @@
         load() {
           const fallback = this.createDefault();
           try {
-            let raw = null;
-            try {
-              raw = localStorage.getItem(STORAGE_KEY);
-            } catch (_) {
-              raw = this.memoryFallback;
-            }
-            if (!raw && this.memoryFallback) raw = this.memoryFallback;
+            const raw = SAFE_STORAGE.getItem(STORAGE_KEY);
             if (!raw) return fallback;
             const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return fallback;
             const skills = {};
             if (parsed.skills && typeof parsed.skills === 'object') {
               for (let b = 0; b < CONFIG.SKILL_BRANCHES.length; b++) {
@@ -3282,15 +3362,11 @@
         save(data) {
           try {
             const serialized = JSON.stringify(data);
-            this.memoryFallback = serialized;
-            localStorage.setItem(STORAGE_KEY, serialized);
+            SAFE_STORAGE.setItem(STORAGE_KEY, serialized);
           } catch (_) {}
         },
         clear() {
-          this.memoryFallback = null;
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (_) {}
+          SAFE_STORAGE.removeItem(STORAGE_KEY);
         }
       };
 
@@ -3833,7 +3909,9 @@
           c.globalAlpha = 1;
 
           // Floating Combat / Pickup Texts
-          const floatFont = I18N.lang === 'fa' ? "'Vazirmatn', sans-serif" : "'Plus Jakarta Sans', sans-serif";
+          const floatFont = I18N.lang === 'fa'
+            ? "'Vazirmatn', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Roboto, system-ui, -apple-system, sans-serif"
+            : "'Plus Jakarta Sans', Roboto, 'Noto Sans', system-ui, -apple-system, sans-serif";
           c.textAlign = 'center';
           c.textBaseline = 'middle';
           for (let i = 0; i < state.floatTexts.length; i++) {
@@ -6269,14 +6347,28 @@
         },
 
         bindEvents() {
-          // Unlock/resume mobile Web Audio & music on user gesture across Android Chrome, Samsung Internet, Huawei Browser
+          // Unlock/resume mobile Web Audio & music cleanly across Android WebView, Capacitor, Chrome, Samsung Internet, Huawei Browser
           const gestureUnlock = () => AUDIO.unlock();
-          document.addEventListener('pointerdown', gestureUnlock, { passive: true });
-          document.addEventListener('keydown', gestureUnlock, { passive: true });
+          document.addEventListener('pointerdown', gestureUnlock, { passive: true, capture: true });
+          document.addEventListener('touchstart', gestureUnlock, { passive: true, capture: true });
+          document.addEventListener('touchend', gestureUnlock, { passive: true, capture: true });
+          document.addEventListener('click', gestureUnlock, { passive: true, capture: true });
+          document.addEventListener('keydown', gestureUnlock, { passive: true, capture: true });
           document.addEventListener('visibilitychange', () => AUDIO.handleVisibilityChange());
+          window.addEventListener('focus', () => AUDIO.handleVisibilityChange());
+          window.addEventListener('pageshow', () => AUDIO.handleVisibilityChange());
 
-          // Canvas tap/drag coin collection
+          // Suppress unwanted long-press context menus & WebView pinch-zoom on the game surface
+          const blockContext = (e) => e.preventDefault();
           const canvas = RENDERER.canvas;
+          canvas.addEventListener('contextmenu', blockContext);
+          document.getElementById('hud').addEventListener('contextmenu', blockContext);
+          document.getElementById('command-deck').addEventListener('contextmenu', blockContext);
+          document.addEventListener('gesturestart', (e) => {
+            if (e.cancelable) e.preventDefault();
+          }, { passive: false });
+
+          // Canvas tap/drag coin collection + touch-scroll guard
           let pointerActive = false;
           canvas.addEventListener('pointerdown', (e) => {
             AUDIO.unlock();
@@ -6286,6 +6378,14 @@
           canvas.addEventListener('pointermove', (e) => {
             if (pointerActive) ENGINE.tryTapCoinsAt(e.clientX, e.clientY);
           });
+          canvas.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length > 1 && e.cancelable) {
+              e.preventDefault();
+            }
+          }, { passive: false });
+          canvas.addEventListener('touchmove', (e) => {
+            if (e.cancelable) e.preventDefault();
+          }, { passive: false });
           window.addEventListener('pointerup', () => { pointerActive = false; });
           window.addEventListener('pointercancel', () => { pointerActive = false; });
 
@@ -6311,6 +6411,7 @@
             btn.addEventListener('pointerup', () => this.clearHoldTimers());
             btn.addEventListener('pointerleave', () => this.clearHoldTimers());
             btn.addEventListener('pointercancel', () => this.clearHoldTimers());
+            btn.addEventListener('contextmenu', blockContext);
           }
 
           // Tactical Controls & Active Powers
@@ -6565,6 +6666,10 @@
           window.addEventListener('resize', handleResize);
           window.addEventListener('orientationchange', () => setTimeout(() => RENDERER.resize(), 180));
           window.addEventListener('pagehide', () => {
+            if (ENGINE.mode === 'PLAYING') ENGINE.syncRunSave(true);
+            AUDIO.stopProceduralMusic();
+          });
+          window.addEventListener('blur', () => {
             if (ENGINE.mode === 'PLAYING') ENGINE.syncRunSave(true);
           });
         },

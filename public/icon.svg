@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1A2D54" />
+      <stop offset="100%" stop-color="#0B1528" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8" />
+      <stop offset="50%" stop-color="#F7C868" />
+      <stop offset="100%" stop-color="#C9831E" />
+    </linearGradient>
+    <linearGradient id="turq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6FE7F7" />
+      <stop offset="100%" stop-color="#148A9D" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="6" opacity="0.35" />
+  <path d="M256 76 L392 132 V246 C392 338 332 404 256 436 C180 404 120 338 120 246 V132 Z" fill="#121E36" stroke="url(#gold)" stroke-width="14" stroke-linejoin="round" />
+  <path d="M256 106 L364 150 V244 C364 318 315 372 256 400 C197 372 148 318 148 244 V150 Z" fill="none" stroke="#22B8CF" stroke-width="5" opacity="0.65" />
+  <path d="M168 292 C210 272 242 232 258 164 C272 208 308 232 356 232 C318 264 286 286 256 328 C230 306 202 296 168 292 Z" fill="url(#gold)" />
+  <path d="M256 144 L270 176 L304 176 L276 196 L286 228 L256 208 L226 228 L236 196 L208 176 L242 176 Z" fill="url(#turq)" />
+</svg>
